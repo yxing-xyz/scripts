@@ -1,6 +1,9 @@
 { pkgs, lib, config, ... }:
 
 let
+  # 主题的单一来源，GTK 配置也引用同一份定义
+  theme = import ./theme.nix;
+
   # 提取生成 dconf INI 格式文本的转换函数
   toDconfIni = lib.generators.toINI {
     mkKeyValue = key: value: "${key}=${toString (lib.hm.gvariant.mkValue value)}";
@@ -8,26 +11,43 @@ let
 in
 {
   # -------------------------------------------------------------------------
-  # 1. CI 专属 Patch：重写 activation 脚本，改用纯离线 compile，完全避开 DBus
+  # 1. dconf 激活脚本
+  #    本机有会话总线时，优先用 dconf load 通过 D-Bus 写入：
+  #    运行中的应用（DMS、fcitx5 等）会立即收到主题变更通知。
+  #    容器/CI 没有会话总线时，回退到纯离线 compile。
   # -------------------------------------------------------------------------
   home.activation.dconfSettings = lib.mkForce (
       lib.hm.dag.entryAfter [ "installPackages" ] ''
         iniFile="${pkgs.writeText "hm-dconf.ini" (toDconfIni config.dconf.settings)}"
-        dconfDir="$HOME/.config/dconf"
-        keyfileDir="$dconfDir/db/user.d"
-        targetFile="$keyfileDir/00-home-manager"
 
-        # 创建目录
-        $DRY_RUN_CMD mkdir -p "$keyfileDir"
+        if [ -z "$DRY_RUN_CMD" ] && [ -n "''${DBUS_SESSION_BUS_ADDRESS:-}" ] \
+          && ${pkgs.dconf}/bin/dconf load / < "$iniFile"; then
+          # 已通过 D-Bus 写入，dconf-service 会通知所有监听的应用。
+          :
+        else
+          dconfDir="$HOME/.config/dconf"
+          keyfileDir="$dconfDir/db/user.d"
+          targetFile="$keyfileDir/00-home-manager"
 
-        # 关键修复：先强行删除只读的旧文件，避免 cp 覆盖失败
-        $DRY_RUN_CMD rm -f "$targetFile"
+          # 创建目录
+          $DRY_RUN_CMD mkdir -p "$keyfileDir"
 
-        # 写入 INI 文本 keyfile
-        $DRY_RUN_CMD cp "$iniFile" "$targetFile"
+          # 先强行删除只读的旧文件，避免 cp 覆盖失败
+          $DRY_RUN_CMD rm -f "$targetFile"
 
-        # 离线直接编译成 user 二进制数据库，全程无 DBus 依赖
-        $DRY_RUN_CMD ${pkgs.dconf}/bin/dconf compile "$dconfDir/user" "$keyfileDir"
+          # 写入 INI 文本 keyfile
+          $DRY_RUN_CMD cp "$iniFile" "$targetFile"
+
+          # 离线直接编译成 user 二进制数据库，全程无 DBus 依赖
+          $DRY_RUN_CMD ${pkgs.dconf}/bin/dconf compile "$dconfDir/user" "$keyfileDir"
+
+          # 离线编译会替换数据库文件，运行中的进程仍映射着旧 inode（旧值），
+          # 因此结束 dconf-service，让它下次按需启动时加载新数据库。
+          if [ -z "$DRY_RUN_CMD" ] && [ -n "$USER" ] \
+            && ${pkgs.procps}/bin/pgrep -u "$USER" -x dconf-service >/dev/null 2>&1; then
+            ${pkgs.procps}/bin/pkill -u "$USER" -x dconf-service 2>/dev/null || true
+          fi
+        fi
       ''
     );
 
@@ -42,16 +62,16 @@ in
     };
 
     "org/gnome/desktop/interface" = {
-      font-name = "Noto Sans CJK SC 10";
-      document-font-name = "Noto Sans CJK SC 10";
-      monospace-font-name = "Noto Sans Mono CJK SC 10";
+      font-name = theme.font;
+      document-font-name = theme.font;
+      monospace-font-name = theme.monoFont;
 
       accent-color = "green";
       color-scheme = "prefer-light";
-      cursor-size = 24;
-      cursor-theme = "Bibata-Modern-Ice";
-      gtk-theme = "Flat-Remix-GTK-Black-Light";
-      icon-theme = "Pop";
+      cursor-size = theme.cursorSize;
+      cursor-theme = theme.cursor;
+      gtk-theme = theme.gtk;
+      icon-theme = theme.icon;
 
       enable-hot-corners = false;
       show-battery-percentage = true;

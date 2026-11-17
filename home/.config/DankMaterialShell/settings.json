@@ -380,5 +380,14 @@
   "floatingWindowTitleBars": true,
   "focusRingEnabled": true,
   "controlCenterTileColorMode": "primary",
-  "controlCenterIconScale": 1
+  "controlCenterIconScale": 1,
+  "acPostLockMonitorTimeout": 0,
+  "fontWeight": 400,
+  "mouseAccelProfile": "flat",
+  "touchpadDisableWhileTyping": true,
+  "mouseNaturalScroll": false,
+  "touchpadScrollFactor": 0.5,
+  "touchpadAccelProfile": "flat",
+  "touchpadAccelSpeed": 0.2,
+  "mouseAccelSpeed": 0
 }

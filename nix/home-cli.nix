@@ -6,10 +6,13 @@
     ./home/develop.nix
     ./home/config/zellij.nix
     ./home/config/fastfetch.nix
+    ./home/config/fonts.nix
     ./home/config/lazygit.nix
     ./home/config/git.nix
     ./home/config/ssh.nix
     ./home/config/codex.nix
+    ./home/config/continue.nix
+    ./home/config/opencode.nix
     ./home/config/zsh.nix
     ./home/config/gtk.nix
     ./home/config/autostart.nix

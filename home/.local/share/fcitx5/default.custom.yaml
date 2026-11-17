@@ -1,8 +1,0 @@
-patch:
-  schema_list:
-    - schema: tiger_sentence
-    - schema: double_pinyin_flypy
-  "switcher/hotkeys":
-    - "Control+F12"
-  "key_binder/bindings/+":
-    # - { when: always, accept: "Control+F11", select: .next }

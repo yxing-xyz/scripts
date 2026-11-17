@@ -1,28 +1,28 @@
-// DMS Window Rules - Managed by Dux Shell
+// DMS Window Rules - Managed by Dux Modular Shell
 // Do not edit manually - changes may be overwritten
 
 // @id=dms_rule_0 @name=Alacritty
 window-rule {
     match app-id="Alacritty"
-    open-on-workspace "1"
+    open-on-workspace "term"
 }
 
 // @id=dms_rule_1 @name=google-chrome
 window-rule {
     match app-id="google-chrome"
-    open-on-workspace "2"
+    open-on-workspace "web"
 }
 
-// @id=dms_rule_2 @name=
+// @id=dms_rule_2 @name=emacs
 window-rule {
     match app-id="emacs"
-    open-on-workspace "3"
+    open-on-workspace "editor"
 }
 
-// @id=dms_rule_3 @name=code
+// @id=dms_rule_3 @name=vscode
 window-rule {
-    match app-id="code"
-    open-on-workspace "3"
+    match app-id="^(code|com\\.microsoft\\.VSCode)$"
+    open-on-workspace "editor"
 }
 
 // @id=dms-floating-windows @name=DMS Floating Windows

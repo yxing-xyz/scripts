@@ -130,6 +130,12 @@ hotkey-overlay {
 }
 prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+// 固定工作区：Super+1 = 终端(zsh)，Super+2 = Chrome，Super+3 = VS Code/Emacs
+// 注意：open-on-workspace 只能匹配“命名工作区”，未声明时窗口会落在当前工作区。
+// 使用非数字名称，避免与工作区序号产生歧义。
+workspace "term"
+workspace "web"
+workspace "editor"
 animations {
     workspace-switch {
         spring damping-ratio=0.80 stiffness=523 epsilon=0.0001
@@ -199,7 +205,8 @@ window-rule {
 window-rule {
     match app-id="Alacritty"
     match app-id="code" // VS Code
-    match app-id="emacs" // VS Code
+    match app-id="com.microsoft.VSCode" // VS Code (Wayland 原生 app-id)
+    match app-id="emacs" // Emacs
     match app-id="google-chrome"
     draw-border-with-background true
     open-maximized true
@@ -237,3 +244,4 @@ include "dms/outputs.kdl"
 include "dms/cursor.kdl"
 
 include "dms/windowrules.kdl"
+include "dms/input.kdl"

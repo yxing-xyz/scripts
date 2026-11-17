@@ -130,3 +130,6 @@ home/.config/emacs/projects
 /home/.local/share/fcitx5/虎整句Rime-1.6.20261030.1-完整包.zip
 /home/.config/emacs/places.eld
 /home/.config/emacs/projects.eld
+
+# Continue 本地密钥文件，禁止提交
+home/.continue/.env

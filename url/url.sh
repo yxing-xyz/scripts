@@ -41,7 +41,7 @@ chmod 777 -R /opt
 git clone git@gitee.com:yxing-xyz/scripts.git /opt/scripts
 source /home/x/.nix-profile/etc/profile.d/nix.sh
 nix registry add nixpkgs /opt/scripts/nix
-cd /opt/scripts/nixos
+cd /opt/scripts/nix
 nix develop
 home-manager switch --flake .#code
 EOF

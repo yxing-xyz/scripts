@@ -1,7 +1,29 @@
+# 虎整句的个人配置补丁（v0.4.0 起为空）。
+#
+# v0.3.x 时本文件承载拼音反查的五份 script_translator 补丁（万象词库翻译器
+# + 四个 @before 插入）。v0.4.0 反查改走五阶模型引擎
+# （lua/tiger_sentence_pinyin.lua + pinyin.qp.codes.txt），接线全部移入
+# tiger_sentence.schema.yaml 本体：
+#   · engine/translators: lua_translator@tiger_sentence_dispatch（模型反查/虎拼混输共用入口）
+#   · 五个 affix_segmentor 配置块（yin_add_user/yin_qp/yin_zrm/yin_mspy/yin_sogou）
+# wanxiang_pro 词库与拼写索引保留给虎单（tiger）/虎词（tigress）的反查使用。
+#
+# 个人覆盖仍写在这里（patch: 下），与以前一致。
 patch:
-  key_binder:
-    import_preset: default
-  "switches/@0/reset": 0
-  "switches/@1/reset": 1
-  "switches/@2/reset": 1
-  "switches/@3/reset": 0
+  # 每个新输入会话默认进入西文（英文）模式，按 Shift 切回中文。
+  # 键名与下面的 option_defaults 保持一致；由 lua/tiger_sentence.lua 的 ascii
+  # 处理器在每次会话首次按键时应用。schema 里的 reset 仍保留（每会话复位）。
+  "tiger_sentence/option_defaults/ascii_mode": true
+
+  # 默认半角标点：true = 半角标点（．，），false = 中文标点（。，）。
+  "tiger_sentence/option_defaults/ascii_punct": true
+
+  # 默认半角字符：false = 半角，true = 全角。
+  "tiger_sentence/option_defaults/full_shape": false
+
+  # 提前上屏默认关、回删单位默认「回删编码」。
+  # 这两项是可记忆开关，schema 里故意不写 reset（写了热键切换就存不住），
+  # 首次默认值由 tiger_sentence/option_defaults 提供；若
+  # tiger_sentence.options.yaml 里已有保存过的选择，则以保存值为准。
+  "tiger_sentence/option_defaults/tiger_sentence_early_commit": false
+  "tiger_sentence/option_defaults/tiger_sentence_backspace_unit": code

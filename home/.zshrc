@@ -220,7 +220,7 @@ shutdownAfter() {
 setProxy() {
 	case $1 in
 	start)
-		local PROXY_SERVER="127.0.0.1:12333"
+		local PROXY_SERVER="127.0.0.1:1080"
 		export http_proxy="http://$PROXY_SERVER"
 		export https_proxy="http://$PROXY_SERVER"
 		export all_proxy="socks5://$PROXY_SERVER"

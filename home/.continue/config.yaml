@@ -1,0 +1,30 @@
+name: Main Config
+version: 1.0.0
+schema: v1
+
+models:
+  # 日常解释代码 / 问答，速度快
+  - name: DeepSeek Flash
+    provider: deepseek
+    model: deepseek-flash
+    apiKey: ${{ secrets.DEEPSEEK_API_KEY }}
+    defaultCompletionOptions:
+      contextLength: 1048576
+      maxTokens: 32768
+    roles:
+      - chat
+      - edit
+      - apply
+
+  # 复杂推理 / 大改动时切换
+  - name: DeepSeek V4 Pro
+    provider: deepseek
+    model: deepseek-v4-pro
+    apiKey: ${{ secrets.DEEPSEEK_API_KEY }}
+    defaultCompletionOptions:
+      contextLength: 1048576
+      maxTokens: 32768
+    roles:
+      - chat
+      - edit
+      - apply

@@ -6,11 +6,14 @@
 input {
     mouse {
         accel-speed 0.0
+        accel-profile "flat"
     }
     touchpad {
         tap
-        accel-speed 0.0
+        accel-speed 0.2
+        accel-profile "flat"
         natural-scroll
         dwt
+        scroll-factor 0.5
     }
 }
