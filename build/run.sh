@@ -8,7 +8,7 @@ OUT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT_FILE="${OUT_DIR}/index.html"
 TMP_FILE="${OUT_FILE}.tmp"
 TIMESTAMP="$(date +"%Y-%m-%d %H:%M:%S")"
-VISIBLE_LINKS=8   # 每个仓库默认展示的下载条目数，超出部分折叠
+VISIBLE_LINKS=8   # 每个仓库默认展示的下载条目数
 
 REPOS=(
     "yxing-xyz scripts"
