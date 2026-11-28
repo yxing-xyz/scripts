@@ -1,33 +1,24 @@
-
 [general]
 live_config_reload = true
 import = [
   "theme.toml"
 ]
 
-[env]
-TERM = "xterm-256color"
-
 [window]
 decorations = "full"
-dynamic_padding = true
 dynamic_title = true
 opacity = 0.8
 option_as_alt = "Both"
 resize_increments = true
-startup_mode = "Windowed"
 title = "Alacritty"
 
-[window.identity]
-class = "Alacritty"
+[window.identity.class]
+general = "Alacritty"
+instance = "Alacritty"
 
 [window.dimensions]
 columns = 120
 lines = 30
-
-[window.padding]
-x = 0
-y = 0
 
 [cursor]
 blink_interval = 500
@@ -57,15 +48,7 @@ family = "ComicShannsMono Nerd Font"
 style = "Bold Italic"
 
 [scrolling]
-history = 0
 multiplier = 10
-
-[selection]
-save_to_clipboard = false
-semantic_escape_chars = ""
-
-[colors]
-draw_bold_text_with_bright_colors = false
 
 # 仅添加你自定义的特定映射
 [[keyboard.bindings]]
