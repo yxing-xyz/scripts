@@ -1,0 +1,31 @@
+# 非官方仓库包（archlinuxcn + AUR），由 paru 安装
+# 注意：paru 自己不能通过 paru 安装，必须先 bootstrap（脚本里有检查）
+
+# ===== 代理 / 网络 =====
+# sing-box / xray 由 home-manager 提供；clash-verge-rev 已进官方仓库（见 pacman.txt）
+
+# ===== 浏览器 & 通信 =====
+# Chrome 走系统包：nix 版在非 NixOS 上要额外处理 chrome-sandbox / GPU / keyring
+google-chrome
+feishu-bin
+linuxqq
+wechat-universal-bwrap
+# ayugram-desktop / localsend 由 home-manager 提供
+
+# ===== 虚拟化 =====
+vmware-workstation
+vmware-keymaps
+
+# ===== GTK 主题 / 光标 =====
+# 这几个是 home/config/theme.nix 的实际依赖，路径 /usr/share/themes 和 /usr/share/icons：
+#   Flat-Remix-GTK-Black-Light / Tokyonight-Dark-Cyan / Bibata-Modern-Ice
+# 所以必须 pacman 装，不能进 HM
+flat-remix-gtk
+sweet-gtk-theme
+sweet-folders-git
+tokyonight-gtk-theme-git
+bibata-cursor-theme-bin
+
+# ===== 文件管理器 / 桌面小工具 =====
+# dux-shell 若仍需要保留，取消下面注释
+# dux-shell

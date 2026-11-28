@@ -1,0 +1,4 @@
+# /etc/udev/rules.d/70-hidraw-uaccess.rules
+# 允许当前登录用户通过 WebHID 读写 hidraw 设备
+# 用途：Chrome/Edge 的 M HUB Web、VIA 等浏览器端 HID 配置工具
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", TAG+="uaccess"

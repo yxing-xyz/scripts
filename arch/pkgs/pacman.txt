@@ -1,0 +1,149 @@
+# 官方仓库包（pacman 直接装）
+# 原则：只放「必须由系统提供」的东西——内核/引导/服务/compositor/输入法/portal/GNOME 组件/主题。
+# 用户级 CLI 一律交给 home-manager（/opt/scripts/nix），不要在这里重复列。
+
+# ===== 基础系统 & 编译环境 =====
+base
+base-devel
+devtools
+
+# ===== 内核、固件、引导、文件系统 =====
+linux
+linux-lts
+linux-firmware
+linux-headers
+linux-lts-headers
+efibootmgr
+grub
+os-prober
+btrfs-progs
+parted
+squashfs-tools
+
+# ===== 系统服务 =====
+# NetworkManager 是唯一网络管理器；chrony/sshd 由 systemd system unit 管理
+networkmanager
+chrony
+openssh
+power-profiles-daemon
+brightnessctl
+
+# ===== 显示管理器 & 会话 =====
+# niri 必须是系统包：只有 pacman 版才会注册 /usr/share/wayland-sessions/*.desktop，
+# 并和 logind / xdg-desktop-portal 正确对接
+gdm
+niri
+xwayland-satellite
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+xdg-user-dirs-gtk
+
+# ===== 输入法 =====
+# fcitx5 本体必须系统包：GTK/Qt immodule 的 so 在 /usr/lib 下，
+# home-manager 装的 fcitx5 找不到系统 immodule；配置由 HM 软链到 /opt/scripts/home
+fcitx5
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-rime
+
+# ===== shell =====
+# zsh 作为登录 shell 必须在 /etc/shells 里，只能 pacman 装；HM 只写配置
+zsh
+less
+# DMS 的 muxType = zellij；zellij 本体在 home-manager（home-cli.nix）
+
+# ===== 浏览器 / 通信（官方仓库部分） =====
+firefox
+clash-verge-rev
+chatty
+
+# ===== 网络诊断（HM 里没有的） =====
+mtr
+
+# ===== 虚拟化 & 容器 =====
+docker
+qemu-desktop
+
+# ===== 数据库 & 运维 =====
+# Arch 上 mysql 只是 mariadb 的 provides，直接写 mariadb
+mariadb
+mariadb-clients
+iredis
+usql
+dbeaver
+wireshark-qt
+
+# ===== 开发工具 =====
+# HM 已有 git/git-lfs/lazygit/lazydocker/ripgrep/fd/difftastic/vim/emacs-pgtk/vscode-fhs
+# 这里只保留 HM 没有或不宜进 HM 的：
+git-filter-repo
+nodejs
+npm
+patchelf
+downgrade
+
+# ===== 监控 & 多媒体（依赖系统库，留 pacman） =====
+iotop
+glances
+pavucontrol
+cava
+mpv
+showtime
+matugen
+mesa-utils
+
+# ===== GNOME 组件 =====
+# gnome-shell / session / control-center 是系统会话的一部分；
+# nautilus / loupe / gnome-tweaks 也应留系统版：它们依赖系统 gvfs、portal、
+# gnome-shell 扩展 API，用 nix 版会和系统组件错配（见回答里的「需要改 HM 的地方」）
+gnome-backgrounds
+gnome-calculator
+gnome-calendar
+gnome-characters
+gnome-clocks
+gnome-color-manager
+gnome-connections
+gnome-console
+gnome-contacts
+gnome-control-center
+gnome-disk-utility
+gnome-font-viewer
+gnome-keyring
+gnome-logs
+gnome-maps
+gnome-menus
+gnome-music
+gnome-remote-desktop
+gnome-session
+gnome-settings-daemon
+gnome-shell
+gnome-shell-extensions
+gnome-software
+gnome-system-monitor
+gnome-text-editor
+gnome-tweaks
+gnome-user-docs
+gnome-user-share
+gnome-weather
+baobab
+dconf-editor
+epiphany
+extension-manager
+file-roller
+gvfs
+gvfs-afc
+gvfs-dnssd
+gvfs-goa
+gvfs-gphoto2
+gvfs-mtp
+gvfs-nfs
+gvfs-onedrive
+gvfs-smb
+gvfs-wsdd
+loupe
+nautilus
+papers
+simple-scan
+snapshot
+sushi
+yelp
