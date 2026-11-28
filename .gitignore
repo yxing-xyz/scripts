@@ -1,135 +1,163 @@
+# ============================================================================
+# 用户主目录配置仓库忽略规则
+#
+# 约定：
+#   1. 路径统一写相对仓库根目录的形式，不带前导斜杠；
+#   2. 按用途分组，组内按路径排序，便于查找与新增；
+#   3. 父目录已被忽略时，不再重复列出其子路径。
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 凭据与私钥（严禁提交）
+# ----------------------------------------------------------------------------
+home/.git-credentials
+home/.continue/.env
+home/.ssh/id_ed25519
+home/.ssh/known_hosts
+home/.ssh/known_hosts.old
+
+# ----------------------------------------------------------------------------
+# 工具链缓存与本地状态
+# ----------------------------------------------------------------------------
 home/.cargo/bin
 home/.cargo/env
+home/.cargo/git
+home/.cargo/registry
 home/.cargo/.global-cache
 home/.cargo/.package-cache
 home/.cargo/.package-cache-mutate
-home/.cargo/registry
-home/.config/baloofilerc
-home/.config/cava
-home/.config/chromium
-home/.config/Code
-home/.config/com.alibabainc.dingtalk
-home/.config/com.pot-app.desktop
-home/.config/.DataReport_Lock
-home/.config/dconf/user
-home/.config/dinglive
-home/.config/DingTalk
 home/.config/dlv
-home/.config/evolution/sources
-home/.config/fcitx/dbus
-home/.config/filezilla
-home/.config/google-chrome
-home/.config/google-chrome-beta
-home/.config/gopls/prompt
 home/.config/go/telemetry/local
-home/.config/.gsd-keyboard.settings-ported
-home/.config/gtk-3.0/bookmarks
-home/.config/home/x/.config/dinglive/logs/
-home/.config/htop
-home/.config/ibus/bus
-home/.config/kactivitymanagerdrc
-home/.config/karboncalligraphyrc
-home/.config/kdeglobals
-home/.config/kritadisplayrc
-home/.config/kritarc
-home/.config/lazygit/state.yml
-home/.config/.locale_cfg
-home/.config/pulse
-home/.config/QtProject.conf
-home/.config/.randomuuid_Lock
-home/.config/simple-scan/state
-home/.config/superfile/theme
-home/.config/superfile/theme
-home/.config/swappy/config
-home/.config/wireshark
-home/.emacs.d/%backup%~
-home/.emacs.d/projects
-home/.emacs.d/tramp
-home/.git-credentials
+home/.config/gopls/prompt
 home/.local/bin
 home/.local/lib/hyde/pyutils/__pycache__
 home/.local/lib/hyde/pyutils/wrapper/__pycache__
-home/.local/share/applications
-home/.local/share/baloo
-home/.local/share/clash-verge
 home/.local/share/CMakeTools
-home/.local/share/com.pot-app.desktop/localstorage
 home/.local/share/containers
-home/.local/share/copyq
-home/.local/share/epiphany
-home/.local/share/evolution
-home/.local/share/evolution/addressbook/system
 home/.local/share/flatpak
-home/.local/share/flatpak/.changed
-home/.local/share/flatpak/repo
-home/.local/share/folks
-home/.local/share/gk
-home/.local/share/gnome-settings-daemon
-home/.local/share/gnome-shell
-home/.local/share/gvfs-metadata
-home/.local/share/hyprland/lastNag
-home/.local/share/icc
-home/.local/share/io.github.clash-verge-rev.clash-verge-rev
-home/.local/share/kactivitymanagerd/resources
-home/.local/share/keyrings
-home/.local/share/krita
-home/.local/share/krita.log
-home/.local/share/krita-sysinfo.log
-home/.local/share/nautilus/tags
-home/.local/share/netease-cloud-music-gtk4
-home/.local/share/org.localsend.localsend_app
-home/.local/share/pot
-home/.local/share/recently-used.xbel
-home/.local/share/superfile
-home/.local/share/TelegramDesktop
-home/.local/share/Trash
 home/.local/share/vcpkg
-home/.local/share/WeChat_Data
-home/.local/share/wemeetapp
 home/.local/share/zinit/completions
 home/.local/share/zinit/plugins
 home/.local/share/zinit/polaris/man/man1
 home/.local/share/zinit/snippets
 home/.local/share/zoxide
 home/.local/state
-home/.local/state/lazygit/state.yml
-home/.ssh/id_ed25519
-home/.ssh/known_hosts
-home/.ssh/known_hosts.old
-.vscode
-home/.config/Kingsoft
-home/.local/share/Kingsoft
-home/.config/kingsoft
-home/.local/share/org.gnome.TextEditor
+
+# ----------------------------------------------------------------------------
+# 桌面环境与应用的本地配置、数据
+# ----------------------------------------------------------------------------
+home/.config/.DataReport_Lock
+home/.config/.gsd-keyboard.settings-ported
+home/.config/.locale_cfg
+home/.config/.randomuuid_Lock
+home/.config/baloofilerc
+home/.config/cava
+home/.config/chromium
+home/.config/Code
+home/.config/com.alibabainc.dingtalk
+home/.config/com.pot-app.desktop
+home/.config/dconf/user
+home/.config/dinglive
+home/.config/DingTalk
+home/.config/evolution/sources
+home/.config/fcitx/dbus
+home/.config/filezilla
 home/.config/GIMP/3.0
-home/.config/totem
-home/.local/share/grilo-plugins
-home/.cargo/git
-home/.config/niri/dms/colors.kdl
-home/.config/niri/dms/colors.kdl
+home/.config/google-chrome
+home/.config/google-chrome-beta
+home/.config/gtk-3.0/bookmarks
 home/.config/gtk-3.0/dank-colors.css
 home/.config/gtk-4.0/dank-colors.css
-home/.config/emacs/projects
-/home/.config/emacs/tabspaces
-/home/.config/emacs/tramp
-/home/.config/emacs/tutorial
-/home/.config/zsh/cinnamon-no-spotify.json
-/home/.config/emacs/org-roam.db
-/home/.config/DankMaterialShell/.changelog*
-/home/.config/DankMaterialShell/.firstlaunch
-/home/.local/share/fcitx5/rime/
-/home/.config/DankMaterialShell/firefox.css
-/home/.local/share/fcitx5/themes/dms/highlight.svg
-/home/.local/share/fcitx5/themes/dms/panel.svg
-/home/.local/share/fcitx5/themes/dms/theme.conf
-/home/.config/emacs/package-quickstart.el
-/home/.config/emacs/package-quickstart.elc
-/home/.config/emacs/recentf.eld
-/home/.config/emacs/project-window-list
-/home/.config/fcitx5/conf/cached_layouts
-/home/.local/share/fcitx5/虎整句Rime-1.6.20261030.1-完整包.zip
-/home/.config/emacs/places.eld
-/home/.config/emacs/projects.eld
+home/.config/home/x/.config/dinglive/logs/
+home/.config/htop
+home/.config/ibus/bus
+home/.config/kactivitymanagerdrc
+home/.config/karboncalligraphyrc
+home/.config/kdeglobals
+home/.config/Kingsoft
+home/.config/kingsoft
+home/.config/kritadisplayrc
+home/.config/kritarc
+home/.config/lazygit/state.yml
+home/.config/niri/dms/colors.kdl
+home/.config/pulse
+home/.config/QtProject.conf
+home/.config/simple-scan/state
+home/.config/superfile/theme
+home/.config/swappy/config
+home/.config/totem
+home/.config/wireshark
+home/.config/zsh/cinnamon-no-spotify.json
+home/.local/share/applications
+home/.local/share/baloo
+home/.local/share/clash-verge
+home/.local/share/com.pot-app.desktop/localstorage
+home/.local/share/copyq
+home/.local/share/epiphany
+home/.local/share/evolution
+home/.local/share/folks
+home/.local/share/gk
+home/.local/share/gnome-settings-daemon
+home/.local/share/gnome-shell
+home/.local/share/grilo-plugins
+home/.local/share/gvfs-metadata
+home/.local/share/hyprland/lastNag
+home/.local/share/icc
+home/.local/share/io.github.clash-verge-rev.clash-verge-rev
+home/.local/share/kactivitymanagerd/resources
+home/.local/share/keyrings
+home/.local/share/Kingsoft
+home/.local/share/krita
+home/.local/share/krita.log
+home/.local/share/krita-sysinfo.log
+home/.local/share/nautilus/tags
+home/.local/share/netease-cloud-music-gtk4
+home/.local/share/org.gnome.TextEditor
+home/.local/share/org.localsend.localsend_app
+home/.local/share/pot
+home/.local/share/recently-used.xbel
+home/.local/share/superfile
+home/.local/share/TelegramDesktop
+home/.local/share/Trash
+home/.local/share/WeChat_Data
+home/.local/share/wemeetapp
 
-# Continue 本地密钥文件，禁止提交
-home/.continue/.env
+# ----------------------------------------------------------------------------
+# DankMaterialShell 主题生成文件
+# ----------------------------------------------------------------------------
+home/.config/DankMaterialShell/.changelog*
+home/.config/DankMaterialShell/.firstlaunch
+home/.config/DankMaterialShell/firefox.css
+
+# ----------------------------------------------------------------------------
+# Emacs 本地生成文件（elpa、eln-cache 等见 home/.config/emacs/.gitignore）
+# ----------------------------------------------------------------------------
+home/.emacs.d/%backup%~
+home/.emacs.d/projects
+home/.emacs.d/tramp
+home/.config/emacs/org-roam.db
+home/.config/emacs/package-quickstart.el
+home/.config/emacs/package-quickstart.elc
+home/.config/emacs/places.eld
+home/.config/emacs/project-window-list
+home/.config/emacs/projects
+home/.config/emacs/projects.eld
+home/.config/emacs/recentf.eld
+home/.config/emacs/tabspaces
+home/.config/emacs/tramp
+home/.config/emacs/tutorial
+
+# ----------------------------------------------------------------------------
+# Fcitx5 / Rime 本地数据与主题生成文件
+# ----------------------------------------------------------------------------
+home/.config/fcitx5/conf/cached_layouts
+home/.local/share/fcitx5/rime/
+home/.local/share/fcitx5/themes/dms/highlight.svg
+home/.local/share/fcitx5/themes/dms/panel.svg
+home/.local/share/fcitx5/themes/dms/theme.conf
+home/.local/share/fcitx5/虎整句Rime-1.6.20261030.1-完整包.zip
+
+# ----------------------------------------------------------------------------
+# 编辑器
+# ----------------------------------------------------------------------------
+.vscode
