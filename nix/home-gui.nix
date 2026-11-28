@@ -4,11 +4,6 @@
     ./options.nix
   ];
 home.packages = with pkgs; [
-    # ================= 字体 =================
-    inter                                                             # 英文/界面无衬线字体（中文由 Noto Sans CJK SC 回退）
-                                                                       # 系统级声明在 nix/graphical.nix 的 fonts.packages；这里装一份到用户 profile，
-                                                                       # 使 `home-manager switch` 后立即生效，无需 sudo nixos-rebuild
-
     # ================= 开发工具 & 编辑器 =================
     (pkgs.symlinkJoin {
       name = "vscode-fhs-wrapped";
