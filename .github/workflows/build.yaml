@@ -1,11 +1,11 @@
-name: url
+name: build
 
 on:
   push:
     branches:
       - "main"
     paths:
-      - "url/url.sh"
+      - "build/run.sh"
   schedule:
     - cron: "0 0 1 * *"
   workflow_dispatch:
@@ -43,11 +43,11 @@ jobs:
         env:
             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          bash url/url.sh
+          bash build/run.sh
           mkdir -p build && cd build
           rm -rf ./* || true
           rm -rf ./.* || true
-          mv ../*.txt .
+          mv ../*.html .
           git init --initial-branch build
           # git remote set-url origin https://x-access-token:${{ secrets.PAT }}@github.com/yxing-xyz/scripts.git
           git add -A
