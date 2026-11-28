@@ -1,43 +1,42 @@
 name: sync from gitee
 on:
-  workflow_dispatch: # 添加这一行以支持手动触发
-      inputs: # 可选：定义输入参数
-        exampleInput:
-          description: 'Enable full clone (true/false)'
-          required: true
-          default: 'false'
+  workflow_dispatch:
+    inputs:
+      fullClone:
+        description: 'Enable full clone (true/false)'
+        required: true
+        default: 'false'
   schedule:
     - cron: "0 0 1 * *"
-permissions: write-all
+permissions:
+  contents: write
 jobs:
   work:
-#    needs: [create_release]
     runs-on: ubuntu-latest
     steps:
       - uses: szenius/set-timezone@v2.0
         with:
           timezoneLinux: "Asia/Shanghai"
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          token: ${{ secrets.ADMIN_TOKEN }}
-      - name: Set up Git
+      - name: Sync Gitee to GitHub
         env:
-            ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          GITEE_REPO: https://gitee.com/yxing-xyz/scripts.git
+          GH_REPO: https://github.com/yxing-xyz/scripts.git
+          BRANCH: main
         run: |
-          git config --global user.name "GitHub Action"
-          git config --global user.email "action@github.com"
+          set -euo pipefail
+          INPUT_VALUE="${{ github.event.inputs.fullClone || 'false' }}"
+          echo "fullClone=${INPUT_VALUE}"
 
-          INPUT_VALUE="${{ github.event.inputs.exampleInput }}"
-          echo "The input value is: $INPUT_VALUE"
-          # 根据输入值执行不同的逻辑
+          # 克隆 Gitee
           if [ "$INPUT_VALUE" = "true" ]; then
-            git remote remove origin
-            git remote add origin https://gitee.com/yxing-xyz/scripts.git
-            git pull origin main
-            git push https://yxing-xyz:${ADMIN_TOKEN}@github.com/yxing-xyz/scripts.git main:main -u -f
+            git clone --depth 0 "${GITEE_REPO}" sync-repo
           else
-            git clone https://gitee.com/yxing-xyz/scripts.git
-            cd scripts
-            git push https://yxing-xyz:${ADMIN_TOKEN}@github.com/yxing-xyz/scripts.git main:main -u -f
+            git clone --depth 1 "${GITEE_REPO}" sync-repo
           fi
+          cd sync-repo
+
+          # 配置 GitHub remote
+          git remote add github "https://yxing-xyz:${ADMIN_TOKEN}@github.com/yxing-xyz/scripts.git"
+          # 安全推送：优先尝试普通推送；失败才允许强制（可选，看你需求）
+          git push github ${BRANCH}:${BRANCH} || git push -f github ${BRANCH}:${BRANCH}
