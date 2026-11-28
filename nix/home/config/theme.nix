@@ -5,6 +5,6 @@
   icon = "Tokyonight-Dark-Cyan";
   cursor = "Bibata-Modern-Ice";
   cursorSize = 24;
-  font = "ComicShannsMono Nerd Font 10";
+  font = "Noto Sans CJK SC 10";
   monoFont = "ComicShannsMono Nerd Font 10";
 }
