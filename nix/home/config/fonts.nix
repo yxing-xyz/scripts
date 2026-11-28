@@ -1,5 +1,5 @@
 { ... }:
-# 字体策略的单一来源：界面/正文用 Noto，等宽用 ComicShannsMono。
+# 字体策略的单一来源：界面/正文 Inter + Noto Sans CJK SC，等宽 ComicShannsMono。
 # 用 binding="strong" 是为了压过系统 60-latin / 65-nonlatin 的默认
 # prefer 规则（后者会把中文默认落到 Noto Sans CJK KR）。
 {
@@ -10,10 +10,11 @@
     <?xml version="1.0"?>
     <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
     <fontconfig>
-      <!-- 英文/正文：Noto Sans CJK SC（同时覆盖拉丁与中文），不再使用 Comic 系字体 -->
+      <!-- 英文/正文：Inter 优先，中文回退 Noto Sans CJK SC（思源黑体 SC） -->
       <alias binding="strong">
         <family>sans-serif</family>
         <prefer>
+          <family>Inter</family>
           <family>Noto Sans CJK SC</family>
         </prefer>
       </alias>
@@ -35,10 +36,11 @@
         </prefer>
       </alias>
 
-      <!-- Chromium/Web 的 system-ui：同样走 Noto，避免网页正文变成 Comic 字体 -->
+      <!-- Chromium/Web 的 system-ui：与界面保持一致 -->
       <alias binding="strong">
         <family>system-ui</family>
         <prefer>
+          <family>Inter</family>
           <family>Noto Sans CJK SC</family>
         </prefer>
       </alias>

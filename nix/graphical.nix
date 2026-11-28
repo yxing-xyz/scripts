@@ -63,6 +63,7 @@ in
   fonts = {
     enableDefaultPackages = false;
     packages = with pkgs; [
+      inter
       lxgw-wenkai
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
