@@ -3,9 +3,9 @@ on:
   workflow_dispatch: # 添加这一行以支持手动触发
       inputs: # 可选：定义输入参数
         exampleInput:
-          description: 'Enable incremental data synchronization (true/false)'
+          description: 'Enable full clone (true/false)'
           required: true
-          default: 'true'
+          default: 'false'
   schedule:
     - cron: "0 0 1 * *"
 permissions: write-all
