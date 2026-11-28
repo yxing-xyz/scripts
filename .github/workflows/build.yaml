@@ -45,9 +45,8 @@ jobs:
         run: |
           bash build/run.sh
           mkdir -p build && cd build
-          rm -rf ./* || true
-          rm -rf ./.* || true
-          mv ../*.html .
+          # run.sh 已把 index.html 生成到 build/ 下，这里只清理其余残留，避免误删产物
+          find . -mindepth 1 -maxdepth 1 ! -name index.html -exec rm -rf {} +
           git init --initial-branch build
           # git remote set-url origin https://x-access-token:${{ secrets.PAT }}@github.com/yxing-xyz/scripts.git
           git add -A
