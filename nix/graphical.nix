@@ -155,6 +155,12 @@ environment.systemPackages = with pkgs; [
     cava                                                            # 控制台实时音频频谱可视化工具
     matugen                                                         # 基于 Wallpaper 自动提取颜色并生成 Material You 配色的工具
 
+    # ================= 大件 GUI / 虚拟化（不再由 home-manager 提供） =================
+    # 这些和系统库、沙箱、keyring、KVM 权限强耦合，统一放在系统层：
+    #   Arch 侧对应 arch/pkgs/pacman.txt 里的同名包
+    google-chrome                                                   # Chrome（系统包才能正确处理 sandbox / GPU / 密码库）
+    qemu                                                            # 虚拟化（配合 /dev/kvm 权限）
+
     # ================= 截图与图像标注 =================
     grim                                                            # Wayland 原生屏幕截图命令行工具
     slurp                                                           # Wayland 屏幕区域/窗口选择工具 (配合 grim 使用)

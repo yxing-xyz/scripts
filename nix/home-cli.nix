@@ -67,7 +67,6 @@
     skopeo
     difftastic
     umoci
-    qemu
     nixfmt
     nix-tree
     lsof
@@ -82,7 +81,6 @@
     iputils
     iproute2
     dnslookup
-    dhcpcd
     ripgrep
     python3
     sing-box
@@ -100,6 +98,12 @@
     direnv
     netcat-openbsd
     # net-tools
+    zellij
+    # Wayland 桌面命令行工具（DMS/niri 截图、剪贴板流转）
+    wl-clipboard
+    grim
+    slurp
+    swappy
     openssl
     (pkgs.callPackage ./pkgs/trzsz { })
     inputs.home-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
